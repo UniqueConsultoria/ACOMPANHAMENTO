@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visita Periódica – Unique Consultoria</title>
+<style>
+:root{
+  --azul:#1A3557;--azulm:#2563A8;--azulc:#EBF2FB;
+  --verde:#166534;--verdec:#DCFCE7;
+  --verm:#991B1B;--vermc:#FEF2F2;
+  --amar:#92400E;--amarc:#FEF3C7;
+  --cinza:#6B7280;--cinzac:#F3F4F6;
+  --borda:#D1D5DB;--txt:#111827;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#E8EDF4;color:var(--txt);font-size:15px;}
+
+.hdr{background:var(--azul);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;}
+.hdr .ico{font-size:24px;}
+.hdr h1{font-size:1rem;font-weight:700;line-height:1.3;}
+.hdr p{font-size:0.72rem;opacity:.7;margin-top:2px;}
+.wrap{max-width:860px;margin:0 auto;padding:16px 12px 80px;}
+
+.card{background:#fff;border-radius:10px;border:1px solid var(--borda);margin-bottom:14px;overflow:hidden;}
+.chdr{color:#fff;padding:9px 14px;font-weight:700;font-size:0.82rem;display:flex;align-items:center;gap:7px;}
+.chdr.azul{background:var(--azul);}
+.chdr.verde{background:#166534;}
+.chdr.verm{background:#7F1D1D;}
+.chdr.amar{background:#78350F;}
+.chdr.cinza{background:#374151;}
+.chdr.teal{background:#0F766E;}
+.chdr.roxo{background:#4C1D95;}
+.chdr.laranja{background:#9A3412;}
+.chdr.sky{background:#0369A1;}
+.chdr .bdg{background:rgba(255,255,255,.2);border-radius:4px;padding:1px 7px;font-size:0.68rem;font-weight:600;margin-left:auto;}
+.cbdy{padding:12px 14px;}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+@media(max-width:540px){.g2,.g3{grid-template-columns:1fr;}}
+.sp{grid-column:1/-1;}
+.fg{display:flex;flex-direction:column;gap:4px;}
+.lbl{font-size:0.68rem;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:.4px;}
+input[type=text],input[type=date],input[type=number],select,textarea{
+  border:1.5px solid var(--borda);border-radius:6px;padding:7px 10px;
+  font-size:0.86rem;font-family:inherit;color:var(--txt);width:100%;background:#fff;
+  -webkit-appearance:none;appearance:none;
+}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azulm);box-shadow:0 0 0 3px rgba(37,99,168,.1);}
+textarea{resize:vertical;min-height:54px;}
+
+/* RESP BOX */
+.resp-box{background:var(--azulc);border:1px solid #BFDBFE;border-radius:8px;padding:10px 12px;grid-column:1/-1;}
+.resp-box .lbl{color:var(--azulm);}
+.resp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px;}
+
+/* LOGOS */
+.logos-upload{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.logo-slot{border:2px dashed var(--borda);border-radius:8px;padding:10px;text-align:center;cursor:pointer;background:var(--cinzac);}
+.logo-slot.ok{border-style:solid;border-color:var(--azulm);background:#fff;}
+.logo-slot img{max-height:50px;max-width:100%;margin-bottom:4px;display:block;margin-left:auto;margin-right:auto;}
+.logo-slot span{font-size:0.72rem;color:var(--cinza);font-weight:600;display:block;}
+.logo-slot small{font-size:0.65rem;color:var(--cinza);}
+.logo-rm{margin-top:4px;font-size:0.7rem;color:var(--verm);cursor:pointer;font-weight:600;}
+
+/* SETOR TABS */
+.setor-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.setor-tab{background:var(--cinzac);border:1.5px solid var(--borda);border-radius:6px;
+  padding:5px 12px;font-size:0.78rem;font-weight:600;cursor:pointer;color:var(--cinza);}
+.setor-tab.ativo{background:var(--azul);border-color:var(--azul);color:#fff;}
+.setor-panel{display:none;}
+.setor-panel.ativo{display:block;}
+
+/* CHECKLIST */
+.cl-categoria{margin-bottom:14px;}
+.cl-cat-hdr{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;
+  margin-bottom:6px;font-weight:700;font-size:0.82rem;}
+.cl-cat-hdr span{font-size:1rem;}
+
+.cl-item{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;
+  align-items:start;padding:7px 10px;border-radius:7px;border:1px solid var(--borda);
+  margin-bottom:5px;background:#FAFAFA;transition:background .12s;}
+.cl-item.st-c{background:var(--verdec);border-color:#86EFAC;}
+.cl-item.st-n{background:var(--vermc);border-color:#FECACA;}
+.cl-item.st-a{background:var(--amarc);border-color:#FDE68A;}
+@media(max-width:560px){
+  .cl-item{grid-template-columns:1fr;grid-template-rows:auto auto;}
+}
+
+.cl-item-txt{font-size:0.83rem;line-height:1.4;padding-top:3px;}
+.cl-item-txt .cl-sub{font-size:0.72rem;color:var(--cinza);margin-top:2px;}
+.cl-btns{display:flex;gap:4px;flex-shrink:0;}
+.cl-btn{border:1.5px solid var(--borda);border-radius:5px;padding:5px 9px;
+  font-size:0.74rem;font-weight:700;cursor:pointer;background:white;
+  transition:all .12s;white-space:nowrap;-webkit-tap-highlight-color:transparent;}
+.cl-btn:active{opacity:.8;}
+.cl-btn.c{border-color:var(--verde);color:var(--verde);}
+.cl-btn.c.sel{background:var(--verde);color:#fff;}
+.cl-btn.n{border-color:var(--verm);color:var(--verm);}
+.cl-btn.n.sel{background:var(--verm);color:#fff;}
+.cl-btn.a{border-color:var(--amar);color:var(--amar);}
+.cl-btn.a.sel{background:var(--amar);color:#fff;}
+
+.cl-obs-row{grid-column:1/-1;margin-top:3px;}
+.cl-obs-inp{font-size:0.78rem;padding:5px 8px;min-height:0;border-color:#E5E7EB;background:#fff;}
+
+/* PROGRESS */
+.prog-wrap{margin-bottom:10px;}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;}
+.bd{border-radius:20px;padding:3px 10px;font-size:0.7rem;font-weight:700;}
+.bd.c{background:var(--verdec);color:var(--verde);}
+.bd.n{background:var(--vermc);color:var(--verm);}
+.bd.a{background:var(--amarc);color:var(--amar);}
+.pbar{height:4px;background:var(--borda);border-radius:3px;}
+.pfill{height:100%;background:var(--azulm);border-radius:3px;transition:width .3s;}
+
+/* NC CARDS */
+.nc-item{border:1.5px solid #FECACA;border-left:4px solid var(--verm);
+  border-radius:7px;padding:11px 12px;background:var(--vermc);margin-bottom:9px;}
+.nc-item h4{color:var(--verm);font-size:0.78rem;font-weight:700;margin-bottom:7px;}
+.nc-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+@media(max-width:500px){.nc-grid{grid-template-columns:1fr;}}
+.nc-grid .sp{grid-column:1/-1;}
+.nc-grid .lbl{color:#7F1D1D;}
+.nc-grid input,.nc-grid select,.nc-grid textarea{font-size:0.8rem;padding:5px 8px;border-color:#FECACA;}
+
+/* FOTOS */
+.fotogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;}
+.fslot{border:2px dashed var(--borda);border-radius:8px;overflow:hidden;background:var(--cinzac);position:relative;}
+.fslot.ok{border:2px solid var(--azulm);background:#fff;}
+.flbl{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:12px 6px;cursor:pointer;text-align:center;gap:3px;min-height:105px;}
+.flbl .ico2{font-size:20px;opacity:.4;}
+.flbl b{font-size:0.68rem;color:var(--cinza);font-weight:600;}
+.fprev{display:none;flex-direction:column;}
+.fprev img{width:100%;height:105px;object-fit:cover;display:block;}
+.fleg{padding:4px 6px;background:#fff;border-top:1px solid var(--borda);}
+.fleg .fn{font-size:0.6rem;font-weight:700;color:var(--azulm);text-transform:uppercase;margin-bottom:1px;}
+.fleg input{font-size:0.72rem;padding:3px 5px;border:1px solid var(--borda);border-radius:4px;width:100%;font-family:inherit;}
+.frm{position:absolute;top:3px;right:3px;background:rgba(0,0,0,.55);color:#fff;
+  border:none;border-radius:50%;width:20px;height:20px;font-size:11px;
+  cursor:pointer;display:none;align-items:center;justify-content:center;z-index:2;}
+.fslot.ok .frm{display:flex;}
+
+/* BOTÕES */
+.btn-add{background:var(--azulc);border:1.5px solid #BFDBFE;color:var(--azulm);
+  border-radius:7px;padding:8px 14px;font-size:0.8rem;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;margin-top:5px;}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;}
+.btn{border:none;border-radius:8px;padding:12px 16px;font-size:0.9rem;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;gap:7px;flex:1;
+  justify-content:center;transition:opacity .15s;-webkit-tap-highlight-color:transparent;}
+.btn:active{opacity:.8;}
+.btnp{background:var(--azul);color:#fff;}
+.btns{background:#fff;color:var(--azul);border:2px solid var(--azul);}
+
+#preview-box{display:none;background:#fff;border-radius:10px;border:1px solid var(--borda);padding:14px;margin-bottom:14px;}
+#preview-box h2{color:var(--verde);margin-bottom:5px;font-size:0.92rem;}
+#preview-box p{font-size:0.78rem;color:var(--cinza);margin-bottom:10px;line-height:1.5;}
+
+/* ======= PRINT ======= */
+@media print{
+  body{background:#fff!important;}
+  .hdr,.wrap,#btn-area,#preview-box{display:none!important;}
+  #parea{display:block!important;}
+  @page{margin:10mm 12mm 12mm 12mm;}
+  #parea table.phdr-tbl thead{display:table-header-group;}
+  #parea table.phdr-tbl tbody{display:table-row-group;}
+}
+#parea{display:none;font-family:Arial,sans-serif;font-size:9pt;color:#111;}
+
+.pghdr{background:#1A3557;width:100%;margin-bottom:6px;}
+.pghdr-inner{display:flex;align-items:center;gap:10px;padding:5px 12px;}
+.pghdr .plogo{width:50px;height:50px;object-fit:contain;border-radius:5px;background:#fff;flex-shrink:0;padding:2px;}
+.pghdr .pclilogo{width:50px;height:50px;object-fit:contain;border-radius:5px;background:#fff;flex-shrink:0;padding:2px;}
+.pghdr-txt{flex:1;text-align:center;}
+.pghdr-txt h1{color:#fff;font-size:10.5pt;font-weight:bold;margin-bottom:3px;}
+.pghdr-txt .l1{color:rgba(255,255,255,.92);font-size:7pt;margin-bottom:1px;}
+.pghdr-txt .l2{color:rgba(255,255,255,.85);font-size:7pt;}
+.pghdr-faixa{background:#2563A8;padding:2px 12px;color:#fff;font-size:6.5pt;font-weight:bold;text-align:right;}
+
+.psec{color:#1A3557;font-weight:bold;font-size:9pt;margin-top:10px;
+  text-transform:uppercase;letter-spacing:.4px;border-left:4px solid #2563A8;
+  padding:4px 8px;background:#EBF2FB;}
+.psec-txt{padding:6px 10px;background:#F9FAFB;border:1px solid #D1D5DB;border-top:none;font-size:8.5pt;line-height:1.6;}
+.pcat{font-weight:bold;font-size:8.5pt;padding:4px 8px;margin-top:7px;border-radius:3px;color:#1A3557;background:#EBF2FB;border-left:3px solid #2563A8;}
+
+.pcmps{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:6px 10px;background:#F9FAFB;border:1px solid #E5E7EB;border-top:none;}
+.pcmps-1col{grid-template-columns:1fr;}
+.pcmps-3col{grid-template-columns:1fr 1fr 1fr;}
+.pcmp strong{color:#6B7280;font-size:7pt;text-transform:uppercase;display:block;}
+.pcmp span{font-size:8.5pt;}
+
+.ptbl{width:100%;border-collapse:collapse;font-size:8pt;}
+.ptbl th{background:#1A3557;color:#fff;font-weight:bold;padding:5px 7px;border:1px solid #D1D5DB;font-size:7.5pt;text-transform:uppercase;}
+.ptbl td{padding:4px 7px;border:1px solid #D1D5DB;vertical-align:top;}
+.ptbl tr:nth-child(even) td{background:#F9FAFB;}
+.ptd-c{color:#166534;font-weight:bold;text-align:center;}
+.ptd-n{color:#991B1B;font-weight:bold;text-align:center;}
+.ptd-a{color:#92400E;font-weight:bold;text-align:center;}
+
+.p-setor-hdr{background:#1A3557;color:#fff;padding:5px 10px;font-weight:bold;font-size:9pt;margin-top:8px;}
+
+.pnci{border:1px solid #FECACA;border-left:4px solid #991B1B;margin:5px 0;
+  padding:7px 9px;background:#FEF2F2;border-radius:4px;}
+.pnci h4{color:#991B1B;font-size:8pt;font-weight:bold;margin-bottom:3px;}
+.pnci p{font-size:7.5pt;margin:2px 0;}
+
+.pfgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0;}
+.pfi{border:1px solid #D1D5DB;border-radius:4px;overflow:hidden;}
+.pfi img{width:100%;height:145px;object-fit:cover;display:block;}
+.pfic{padding:4px 7px;background:#F9FAFB;}
+.pfic strong{font-size:7pt;color:#6B7280;text-transform:uppercase;display:block;}
+.pfic span{font-size:8pt;}
+
+.passig{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;padding:0 10px;}
+.pline{border-top:1.5px solid #374151;padding-top:6px;text-align:center;}
+.pline p{font-size:8pt;margin-bottom:2px;}
+.pfoot{margin-top:12px;padding:4px 10px;background:#1A3557;color:#fff;font-size:6.5pt;display:flex;justify-content:space-between;}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="ico">📋</div>
+  <div>
+    <h1>Visita Periódica – Checklist de Segurança</h1>
+    <p>Visita Quinzenal / Mensal · Unique Consultoria</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- LOGOS -->
+<div class="card">
+  <div class="chdr azul">🏷️ Logomarcas</div>
+  <div class="cbdy">
+    <div class="logos-upload">
+      <div class="logo-slot" id="slot-unique">
+        <label style="cursor:pointer;display:block;">
+          <input type="file" accept="image/*" id="inp-logo-unique" style="display:none">
+          <img id="prev-logo-unique" src="" style="display:none;max-height:50px;margin:0 auto 4px;">
+          <span id="txt-logo-unique">🏢 Logo Unique Consultoria</span>
+          <small>Toque para selecionar</small>
+        </label>
+        <div class="logo-rm" id="rm-unique" style="display:none" onclick="remLogo('unique')">✕ Remover</div>
+      </div>
+      <div class="logo-slot" id="slot-cli">
+        <label style="cursor:pointer;display:block;">
+          <input type="file" accept="image/*" id="inp-logo-cli" style="display:none">
+          <img id="prev-logo-cli" src="" style="display:none;max-height:50px;margin:0 auto 4px;">
+          <span id="txt-logo-cli">🏭 Logo do Cliente</span>
+          <small>Toque para selecionar</small>
+        </label>
+        <div class="logo-rm" id="rm-cli" style="display:none" onclick="remLogo('cli')">✕ Remover</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IDENTIFICAÇÃO -->
+<div class="card">
+  <div class="chdr azul">📋 Identificação</div>
+  <div class="cbdy">
+    <div class="g2">
+      <div class="fg sp"><label class="lbl">Empresa</label><input id="f_emp" type="text" placeholder="Nome da empresa"></div>
+      <div class="fg"><label class="lbl">Unidade</label><input id="f_unid" type="text" placeholder="Unidade / filial"></div>
+      <div class="fg"><label class="lbl">Nº de Funcionários</label><input id="f_func" type="number" placeholder="Ex: 20"></div>
+      <div class="fg"><label class="lbl">Data da Visita</label><input id="f_data" type="date"></div>
+      <div class="fg"><label class="lbl">Tipo de Visita</label>
+        <select id="f_tipo">
+          <option>Quinzenal</option>
+          <option>Mensal</option>
+          <option>Bimestral</option>
+          <option>Trimestral</option>
+          <option>Extraordinária</option>
+        </select>
+      </div>
+      <div class="fg"><label class="lbl">Nº da Visita / Revisão</label><input id="f_num" type="text" placeholder="Ex: 01/2026"></div>
+      <div class="fg sp"><label class="lbl">Acompanhante</label><input id="f_acomp" type="text" placeholder="Nome de quem acompanhou"></div>
+      <div class="resp-box">
+        <label class="lbl">👤 Responsável Técnico</label>
+        <input id="f_resp_nome" type="text" value="HUGO LEONARDO MARQUES SANTOS" style="margin-top:5px;font-weight:600;">
+        <div class="resp-row">
+          <input id="f_resp_cargo" type="text" value="TÉCNICO EM SEGURANÇA DO TRABALHO">
+          <input id="f_resp_reg" type="text" value="MTE 0001177 / CREA 2706878657">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETORES -->
+<div class="card">
+  <div class="chdr teal">🏭 Setores Avaliados <span class="bdg" id="setor-bdg">1 setor</span></div>
+  <div class="cbdy">
+    <p style="font-size:0.76rem;color:var(--cinza);margin-bottom:10px">Adicione um ou mais setores. Cada setor terá seu próprio checklist completo.</p>
+    <div class="setor-tabs" id="setor-tabs"></div>
+    <div id="setor-panels"></div>
+    <button class="btn-add" onclick="addSetor()">＋ Adicionar Setor</button>
+  </div>
+</div>
+
+<!-- NCs GLOBAIS -->
+<div class="card" id="card-nc" style="display:none">
+  <div class="chdr verm">⚠️ Não Conformidades Identificadas <span class="bdg" id="nc-count">0</span></div>
+  <div class="cbdy" id="nc-body"></div>
+</div>
+
+<!-- OBSERVAÇÕES GERAIS -->
+<div class="card">
+  <div class="chdr cinza">📝 Observações Gerais</div>
+  <div class="cbdy">
+    <textarea id="f_obs" rows="3" placeholder="Observações gerais sobre a visita..."></textarea>
+  </div>
+</div>
+
+<!-- FOTOS -->
+<div class="card">
+  <div class="chdr cinza">📷 Registro Fotográfico <span class="bdg" id="fbdg">0 / 10</span></div>
+  <div class="cbdy">
+    <p style="font-size:0.76rem;color:var(--cinza);margin-bottom:10px">Até 10 fotos. Toque para selecionar da galeria ou câmera.</p>
+    <div class="fotogrid" id="fotogrid"></div>
+  </div>
+</div>
+
+<!-- BOTÕES -->
+<div class="btnrow" id="btn-area">
+  <button class="btn btns" onclick="previa()">👁 Pré-visualizar</button>
+  <button class="btn btnp" onclick="gerarPDF()">📄 Gerar PDF</button>
+</div>
+<div id="preview-box">
+  <h2>✅ Relatório pronto!</h2>
+  <p>Toque em <strong>Imprimir / Salvar PDF</strong> e escolha <em>"Salvar como PDF"</em>.</p>
+  <div class="btnrow">
+    <button class="btn btns" onclick="fecharPrevia()">← Editar</button>
+    <button class="btn btnp" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+  </div>
+</div>
+
+</div>
+<div id="parea"></div>
+
+<script>
+var RESP_NOME  = 'HUGO LEONARDO MARQUES SANTOS';
+var RESP_CARGO = 'TÉCNICO EM SEGURANÇA DO TRABALHO';
+var RESP_REG   = 'MTE 0001177 / CREA 2706878657';
+var logoUnique = null, logoCli = null;
+var fotos = [];
+for(var _i=0;_i<10;_i++) fotos.push({d:null,l:''});
+
+var setorCount = 0;
+var setorAtivo = null;
+var itemState  = {}; // itemState[setorId][itemKey] = {st, obs}
+var ncState    = {}; // ncState[setorId][itemKey] = {resp, prazo, acao}
+
+// ---- CHECKLIST DEFINITION ----
+var CATEGORIAS = [
+  {
+    key:'doc', label:'Documentação Legal', icon:'📄',
+    cor:'#1D4ED8', corbg:'#DBEAFE',
+    items:[
+      {key:'pgr',     txt:'PGR e PCMSO',          sub:'Documentos estão atualizados e assinados?'},
+      {key:'cat',     txt:'CAT',                   sub:'Há registro e controle de acidentes recentes?'},
+      {key:'cipa',    txt:'CIPA / Designado',      sub:'As reuniões e atas estão em dia?'},
+      {key:'trein',   txt:'Treinamentos',           sub:'Os registros de integração e NRs estão assinados?'},
+      {key:'aso',     txt:'ASOs',                  sub:'Todos os funcionários possuem exames médicos válidos?'},
+    ]
+  },
+  {
+    key:'infra', label:'Infraestrutura e Edificação', icon:'🧹',
+    cor:'#065F46', corbg:'#D1FAE5',
+    items:[
+      {key:'piso',    txt:'Pisos',                 sub:'Estão nivelados, secos e sem rachaduras?'},
+      {key:'vias',    txt:'Vias de circulação',    sub:'Corredores estão livres de obstáculos?'},
+      {key:'escadas', txt:'Escadas e rampas',      sub:'Possuem corrimão e fita antiderrapante?'},
+      {key:'ilum',    txt:'Iluminação',            sub:'Todas as lâmpadas e luminárias funcionam bem?'},
+      {key:'vent',    txt:'Ventilação',            sub:'O ar circula ou o ar-condicionado está limpo?'},
+      {key:'sinalizacao', txt:'Sinalização de segurança', sub:'Placas e sinalizações estão visíveis e íntegras?'},
+    ]
+  },
+  {
+    key:'epi', label:'Equipamentos de Proteção (EPI e EPC)', icon:'🦺',
+    cor:'#92400E', corbg:'#FEF3C7',
+    items:[
+      {key:'uso_epi',  txt:'Uso de EPI',            sub:'Os funcionários usam os equipamentos obrigatórios?'},
+      {key:'est_epi',  txt:'Estado do EPI',          sub:'Os itens estão limpos e conservados?'},
+      {key:'ca',       txt:'Certificado de Aprovação (CA)', sub:'Os EPIs estão na validade?'},
+      {key:'ficha',    txt:'Ficha de entrega',       sub:'Há registro assinado de recebimento do EPI?'},
+      {key:'epc',      txt:'EPCs',                  sub:'Redes, guarda-corpos e exaustores funcionam?'},
+    ]
+  },
+  {
+    key:'maq', label:'Máquinas e Ferramentas', icon:'⚙️',
+    cor:'#374151', corbg:'#F3F4F6',
+    items:[
+      {key:'prot_mec', txt:'Proteção mecânica',      sub:'Partes móveis estão isoladas?'},
+      {key:'emerg',    txt:'Botão de emergência',    sub:'O desligamento rápido funciona?'},
+      {key:'manut',    txt:'Manutenção',             sub:'Há histórico de revisões das máquinas?'},
+      {key:'ferramentas',txt:'Ferramentas manuais',  sub:'Estão em bom estado (sem gambiarras)?'},
+      {key:'hab',      txt:'Operadores habilitados', sub:'Apenas pessoas autorizadas operam?'},
+    ]
+  },
+  {
+    key:'elet', label:'Instalações Elétricas', icon:'⚡',
+    cor:'#1A3557', corbg:'#EBF2FB',
+    items:[
+      {key:'quadros',  txt:'Quadros elétricos',      sub:'Estão fechados, trancados e sinalizados?'},
+      {key:'fiacao',   txt:'Fiação',                 sub:'Não há fios expostos ou desencapados?'},
+      {key:'tomadas',  txt:'Tomadas e plugues',      sub:'Estão inteiros e sem sobrecarga (Tês)?'},
+      {key:'aterram',  txt:'Aterramento',            sub:'As máquinas críticas estão aterradas?'},
+    ]
+  },
+  {
+    key:'incendio', label:'Prevenção de Incêndios', icon:'🔥',
+    cor:'#991B1B', corbg:'#FEF2F2',
+    items:[
+      {key:'extintor', txt:'Extintores',             sub:'Estão carregados, no prazo e com lacre?'},
+      {key:'acesso_ext',txt:'Acesso ao extintor',   sub:'A área sob os extintores está livre?'},
+      {key:'sinc_inc', txt:'Sinalização',            sub:'Placas fotoluminescentes estão visíveis?'},
+      {key:'saidas',   txt:'Saídas de emergência',  sub:'Estão destrancadas e desobstruídas?'},
+      {key:'alarmes',  txt:'Alarmes e luzes',        sub:'O sistema de emergência funciona?'},
+    ]
+  },
+  {
+    key:'saude', label:'Primeiros Socorros e Higiene', icon:'🩹',
+    cor:'#166534', corbg:'#DCFCE7',
+    items:[
+      {key:'kit',      txt:'Kit de primeiro socorro',sub:'Maleta abastecida e remédios na validade?'},
+      {key:'agua',     txt:'Água potável',           sub:'Há água fresca disponível para todos?'},
+      {key:'sanit',    txt:'Sanitários',             sub:'Estão limpos e com papel/sabão?'},
+      {key:'refeit',   txt:'Refeitório',             sub:'O local de refeições é higiênico?'},
+      {key:'ergon',    txt:'Ergonomia',              sub:'Postos de trabalho estão adequados à NR-17?'},
+    ]
+  }
+];
+
+// ---- LOGOS ----
+function setupLogos(){
+  ['unique','cli'].forEach(function(t){
+    var inp=document.getElementById('inp-logo-'+t);
+    if(inp) inp.addEventListener('change',function(e){
+      var f=e.target.files&&e.target.files[0]; if(!f)return;
+      var r=new FileReader(); r.onload=function(ev){setLogo(t,ev.target.result);}; r.readAsDataURL(f);
+    });
+  });
+}
+function setLogo(t,url){
+  if(t==='unique') logoUnique=url; else logoCli=url;
+  ['prev-logo-'+t,'txt-logo-'+t,'slot-'+t,'rm-'+t].forEach(function(id,i){
+    var el=document.getElementById(id);
+    if(!el) return;
+    if(i===0){el.src=url;el.style.display='block';}
+    else if(i===1) el.style.display='none';
+    else if(i===2) el.classList.add('ok');
+    else el.style.display='block';
+  });
+}
+function remLogo(t){
+  if(t==='unique') logoUnique=null; else logoCli=null;
+  ['prev-logo-'+t,'txt-logo-'+t,'slot-'+t,'rm-'+t].forEach(function(id,i){
+    var el=document.getElementById(id);
+    if(!el) return;
+    if(i===0){el.src='';el.style.display='none';}
+    else if(i===1) el.style.display='';
+    else if(i===2) el.classList.remove('ok');
+    else el.style.display='none';
+  });
+}
+
+// ---- SETORES ----
+function addSetor(){
+  setorCount++;
+  var id = setorCount;
+  itemState[id] = {};
+  ncState[id]   = {};
+  CATEGORIAS.forEach(function(cat){
+    cat.items.forEach(function(item){
+      itemState[id][cat.key+'_'+item.key] = {st:null, obs:''};
+      ncState[id][cat.key+'_'+item.key]   = {resp:'', prazo:'30 dias', acao:''};
+    });
+  });
+
+  // Tab
+  var tab = document.createElement('div');
+  tab.className = 'setor-tab';
+  tab.id = 'tab-'+id;
+  tab.innerHTML = '<input type="text" id="tnome-'+id+'" placeholder="Setor #'+id+'" '+
+    'style="border:none;background:transparent;font-size:0.78rem;font-weight:600;width:100px;font-family:inherit;cursor:text;color:inherit;" '+
+    'onclick="event.stopPropagation()">';
+  tab.addEventListener('click', function(){ ativarSetor(id); });
+  document.getElementById('setor-tabs').appendChild(tab);
+
+  // Panel
+  var panel = document.createElement('div');
+  panel.className = 'setor-panel';
+  panel.id = 'panel-'+id;
+  panel.innerHTML = buildPanelHTML(id);
+  document.getElementById('setor-panels').appendChild(panel);
+
+  ativarSetor(id);
+  atualizarBadgeSetor();
+}
+
+function ativarSetor(id){
+  setorAtivo = id;
+  document.querySelectorAll('.setor-tab').forEach(function(t){ t.classList.remove('ativo'); });
+  document.querySelectorAll('.setor-panel').forEach(function(p){ p.classList.remove('ativo'); });
+  var tab = document.getElementById('tab-'+id);
+  var panel = document.getElementById('panel-'+id);
+  if(tab) tab.classList.add('ativo');
+  if(panel) panel.classList.add('ativo');
+}
+
+function atualizarBadgeSetor(){
+  var n = document.querySelectorAll('.setor-panel').length;
+  document.getElementById('setor-bdg').textContent = n + (n===1?' setor':' setores');
+}
+
+function buildPanelHTML(id){
+  var h = '<div style="margin-bottom:10px;display:flex;justify-content:flex-end;">';
+  h += '<button onclick="remSetor('+id+')" style="background:var(--vermc);border:1px solid #FECACA;color:var(--verm);border-radius:6px;padding:5px 12px;font-size:0.75rem;font-weight:700;cursor:pointer;">✕ Remover Setor</button></div>';
+
+  // Progresso
+  h += '<div class="prog-wrap"><div class="badges">';
+  h += '<span class="bd c" id="cnt_c_'+id+'">✔ Conforme: 0</span>';
+  h += '<span class="bd n" id="cnt_n_'+id+'">✖ NC: 0</span>';
+  h += '<span class="bd a" id="cnt_a_'+id+'">– N/A: 0</span>';
+  h += '</div><div class="pbar"><div class="pfill" id="pfill_'+id+'" style="width:0%"></div></div></div>';
+
+  // Categorias
+  CATEGORIAS.forEach(function(cat){
+    h += '<div class="cl-categoria">';
+    h += '<div class="cl-cat-hdr" style="background:'+cat.corbg+';color:'+cat.cor+'">';
+    h += '<span>'+cat.icon+'</span> '+cat.label+'</div>';
+
+    cat.items.forEach(function(item){
+      var ikey = cat.key+'_'+item.key;
+      h += '<div class="cl-item" id="clitem_'+id+'_'+ikey+'">';
+      h += '<div class="cl-item-txt">'+item.txt+'<div class="cl-sub">'+item.sub+'</div></div>';
+      h += '<div class="cl-btns">';
+      h += '<button class="cl-btn c" id="btn_c_'+id+'_'+ikey+'" onclick="setSt('+id+',\''+ikey+'\',\'C\',this)">✔ Conf.</button>';
+      h += '<button class="cl-btn n" id="btn_n_'+id+'_'+ikey+'" onclick="setSt('+id+',\''+ikey+'\',\'N\',this)">✖ NC</button>';
+      h += '<button class="cl-btn a" id="btn_a_'+id+'_'+ikey+'" onclick="setSt('+id+',\''+ikey+'\',\'A\',this)">– N/A</button>';
+      h += '</div>';
+      h += '<div class="cl-obs-row"><input type="text" class="cl-obs-inp" id="obs_'+id+'_'+ikey+'" placeholder="Observação..." oninput="itemState['+id+'][\''+ikey+'\'].obs=this.value"></div>';
+      h += '</div>';
+    });
+
+    // Campo editável adicional por categoria
+    h += '<div style="margin-top:6px;margin-bottom:4px">';
+    h += '<label class="lbl" style="font-size:0.65rem">Observações adicionais – '+cat.label+'</label>';
+    h += '<textarea id="cat_obs_'+id+'_'+cat.key+'" rows="2" style="font-size:0.8rem;margin-top:3px;border-color:#E5E7EB;" placeholder="Observações gerais sobre '+cat.label.toLowerCase()+'..."></textarea>';
+    h += '</div></div>';
+  });
+
+  return h;
+}
+
+function remSetor(id){
+  var tab=document.getElementById('tab-'+id);
+  var panel=document.getElementById('panel-'+id);
+  if(tab) tab.remove();
+  if(panel) panel.remove();
+  delete itemState[id];
+  delete ncState[id];
+  // Ativa primeiro setor disponível
+  var tabs=document.querySelectorAll('.setor-tab');
+  if(tabs.length>0){
+    var firstId=parseInt(tabs[0].id.replace('tab-',''));
+    ativarSetor(firstId);
+  }
+  atualizarBadgeSetor();
+  buildNCs();
+}
+
+function setSt(sid, ikey, st, btn){
+  itemState[sid][ikey].st = st;
+  // Limpar botões
+  ['C','N','A'].forEach(function(k){
+    var b=document.getElementById('btn_'+k+'_'+sid+'_'+ikey);
+    if(b) b.classList.remove('sel');
+  });
+  btn.classList.add('sel');
+  // Cor da linha
+  var row=document.getElementById('clitem_'+sid+'_'+ikey);
+  if(row){ row.classList.remove('st-c','st-n','st-a'); row.classList.add('st-'+(st==='C'?'c':st==='N'?'n':'a')); }
+  updateProg(sid);
+  buildNCs();
+}
+
+function updateProg(sid){
+  var total=0, c=0, n=0, a=0;
+  CATEGORIAS.forEach(function(cat){
+    cat.items.forEach(function(item){
+      total++;
+      var s=(itemState[sid]&&itemState[sid][cat.key+'_'+item.key]&&itemState[sid][cat.key+'_'+item.key].st)||null;
+      if(s==='C') c++;
+      if(s==='N') n++;
+      if(s==='A') a++;
+    });
+  });
+  var done=c+n+a;
+  var fill=document.getElementById('pfill_'+sid);
+  if(fill) fill.style.width=Math.round(done/total*100)+'%';
+  var ec=document.getElementById('cnt_c_'+sid);
+  var en=document.getElementById('cnt_n_'+sid);
+  var ea=document.getElementById('cnt_a_'+sid);
+  if(ec) ec.textContent='✔ Conforme: '+c;
+  if(en) en.textContent='✖ NC: '+n;
+  if(ea) ea.textContent='– N/A: '+a;
+}
+
+function buildNCs(){
+  var body=document.getElementById('nc-body');
+  var card=document.getElementById('card-nc');
+  body.innerHTML='';
+  var totalNC=0;
+  var panels=document.querySelectorAll('.setor-panel');
+  panels.forEach(function(p){
+    var sid=parseInt(p.id.replace('panel-',''));
+    if(!itemState[sid]) return;
+    var nomeEl=document.getElementById('tnome-'+sid);
+    var snome=(nomeEl&&nomeEl.value)||'Setor #'+sid;
+    var setorNCs=[];
+    CATEGORIAS.forEach(function(cat){
+      cat.items.forEach(function(item){
+        var ikey=cat.key+'_'+item.key;
+        var s=itemState[sid][ikey];
+        if(s&&s.st==='N'){
+          setorNCs.push({cat:cat.label,item:item.txt,sub:item.sub,ikey:ikey,sid:sid,obs:s.obs});
+          totalNC++;
+        }
+      });
+    });
+    if(setorNCs.length){
+      var stit=document.createElement('div');
+      stit.style.cssText='font-weight:700;font-size:0.8rem;color:var(--azul);margin-bottom:8px;margin-top:8px;border-bottom:1px solid var(--borda);padding-bottom:4px;';
+      stit.textContent='🏭 '+snome;
+      body.appendChild(stit);
+      setorNCs.forEach(function(nc,j){
+        if(!ncState[nc.sid]) ncState[nc.sid]={};
+        if(!ncState[nc.sid][nc.ikey]) ncState[nc.sid][nc.ikey]={resp:'',prazo:'30 dias',acao:''};
+        var ncs=ncState[nc.sid][nc.ikey];
+        var div=document.createElement('div'); div.className='nc-item';
+        div.innerHTML=
+          '<h4>NC — '+nc.cat+' · '+nc.item+'</h4>'+
+          '<p style="font-size:0.76rem;color:#7F1D1D;margin-bottom:6px">'+nc.sub+(nc.obs?' <br><em>Obs: '+nc.obs+'</em>':'')+'</p>'+
+          '<div class="nc-grid">'+
+            '<div class="fg sp"><label class="lbl">Ação Corretiva / Plano de Ação</label>'+
+              '<textarea style="font-size:0.8rem;padding:5px 8px;border-color:#FECACA;" rows="2" placeholder="Descreva a ação corretiva proposta..." '+
+              'oninput="ncState['+nc.sid+'][\''+nc.ikey+'\'].acao=this.value">'+xesc(ncs.acao)+'</textarea></div>'+
+            '<div class="fg"><label class="lbl">Responsável</label>'+
+              '<input type="text" value="'+xesc(ncs.resp)+'" style="font-size:0.8rem;padding:5px 8px;border-color:#FECACA;" placeholder="Nome do responsável" '+
+              'oninput="ncState['+nc.sid+'][\''+nc.ikey+'\'].resp=this.value"></div>'+
+            '<div class="fg"><label class="lbl">Prazo</label>'+
+              '<input type="text" value="'+xesc(ncs.prazo)+'" style="font-size:0.8rem;padding:5px 8px;border-color:#FECACA;" placeholder="Ex: 15 dias" '+
+              'oninput="ncState['+nc.sid+'][\''+nc.ikey+'\'].prazo=this.value"></div>'+
+          '</div>';
+        body.appendChild(div);
+      });
+    }
+  });
+  var cnt=document.getElementById('nc-count');
+  if(cnt) cnt.textContent=totalNC;
+  card.style.display=totalNC>0?'block':'none';
+}
+
+function xesc(s){ return (s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+// ---- FOTOS ----
+function buildFotos(){
+  var grid=document.getElementById('fotogrid');
+  for(var i=0;i<10;i++){
+    (function(idx){
+      var slot=document.createElement('div'); slot.className='fslot'; slot.id='fs'+idx;
+      var lbl=document.createElement('label'); lbl.className='flbl'; lbl.htmlFor='fi'+idx;
+      lbl.innerHTML='<span class="ico2">📷</span><b>Foto '+(idx+1)+'</b>';
+      slot.appendChild(lbl);
+      var inp=document.createElement('input'); inp.type='file'; inp.accept='image/*'; inp.id='fi'+idx;
+      inp.style.cssText='position:absolute;opacity:0;width:0;height:0;';
+      slot.appendChild(inp);
+      var prev=document.createElement('div'); prev.className='fprev'; prev.id='fp'+idx;
+      prev.innerHTML='<img id="fimg'+idx+'" src="" alt=""><div class="fleg"><div class="fn">Foto '+(idx+1)+'</div><input type="text" id="fleg'+idx+'" placeholder="Legenda..."></div>';
+      slot.appendChild(prev);
+      var rm=document.createElement('button'); rm.className='frm'; rm.textContent='✕'; rm.type='button';
+      rm.addEventListener('click',function(){ remFoto(idx); });
+      slot.appendChild(rm);
+      grid.appendChild(slot);
+      inp.addEventListener('change',function(e){
+        var f=e.target.files&&e.target.files[0]; if(!f)return;
+        var r=new FileReader();
+        r.onload=function(ev){
+          fotos[idx].d=ev.target.result;
+          document.getElementById('fimg'+idx).src=ev.target.result;
+          lbl.style.display='none'; prev.style.display='flex'; slot.classList.add('ok');
+          document.getElementById('fleg'+idx).addEventListener('input',function(){ fotos[idx].l=this.value; });
+          updFBdg();
+        };
+        r.readAsDataURL(f);
+      });
+    })(i);
+  }
+}
+function remFoto(idx){
+  fotos[idx].d=null; fotos[idx].l='';
+  document.getElementById('fimg'+idx).src='';
+  document.getElementById('fleg'+idx).value='';
+  document.getElementById('fi'+idx).value='';
+  document.getElementById('fs'+idx).querySelector('.flbl').style.display='';
+  document.getElementById('fp'+idx).style.display='none';
+  document.getElementById('fs'+idx).classList.remove('ok');
+  updFBdg();
+}
+function updFBdg(){
+  var n=fotos.filter(function(f){return f.d;}).length;
+  document.getElementById('fbdg').textContent=n+' / 10';
+}
+
+// ---- HELPERS ----
+function v(id){ var el=document.getElementById(id); return el?el.value.trim():''; }
+
+// ---- CABEÇALHO ----
+function cabecalho(dt,num){
+  var h='<div class="pghdr"><div class="pghdr-inner">';
+  if(logoUnique) h+='<img class="plogo" src="'+logoUnique+'" alt="Unique">';
+  else h+='<div style="width:50px;flex-shrink:0"></div>';
+  h+='<div class="pghdr-txt">'+
+    '<h1>RELATÓRIO DE VISITA PERIÓDICA – CHECKLIST DE SEGURANÇA</h1>'+
+    '<div class="l1">Rua Guilhermino Rezende, 451 – Salgado Filho – Aracaju/SE &nbsp;|&nbsp; CNPJ: 27.240.528/0001-94</div>'+
+    '<div class="l2">E-mail: unique@uniqueconsultoria.net &nbsp;|&nbsp; Telefone: (79) 99678-3734</div>'+
+  '</div>';
+  if(logoCli) h+='<img class="pclilogo" src="'+logoCli+'" alt="Cliente">';
+  else h+='<div style="width:50px;flex-shrink:0"></div>';
+  h+='</div><div class="pghdr-faixa">Visita Nº '+num+' &nbsp;|&nbsp; Data: '+dt+'</div></div>';
+  return h;
+}
+
+// ---- MONTAR HTML ----
+function montarHTML(){
+  var emp=v('f_emp')||'—', unid=v('f_unid')||'—', func=v('f_func')||'—';
+  var acomp=v('f_acomp')||'—', tipo=v('f_tipo')||'Mensal';
+  var dv=v('f_data'); var dt=dv?dv.split('-').reverse().join('/'):'—';
+  var num=v('f_num')||'01/2026';
+  var nome=v('f_resp_nome')||RESP_NOME;
+  var cargo=v('f_resp_cargo')||RESP_CARGO;
+  var reg=v('f_resp_reg')||RESP_REG;
+  var obs=v('f_obs')||'—';
+  var h='', sn=1;
+
+  // 1. IDENTIFICAÇÃO
+  h+='<div class="psec">'+(sn++)+'. IDENTIFICAÇÃO</div>';
+  h+='<div class="pcmps pcmps-1col"><div class="pcmp"><strong>Empresa</strong><span>'+emp+'</span></div></div>';
+  h+='<div class="pcmps pcmps-3col"><div class="pcmp"><strong>Unidade</strong><span>'+unid+'</span></div>'+
+    '<div class="pcmp"><strong>Nº Funcionários</strong><span>'+func+'</span></div>'+
+    '<div class="pcmp"><strong>Tipo de Visita</strong><span>'+tipo+'</span></div></div>';
+  h+='<div class="pcmps"><div class="pcmp"><strong>Data</strong><span>'+dt+'</span></div>'+
+    '<div class="pcmp"><strong>Acompanhante</strong><span>'+acomp+'</span></div></div>';
+  h+='<div class="pcmps"><div class="pcmp"><strong>Responsável Técnico</strong><span>'+nome+'</span></div>'+
+    '<div class="pcmp"><strong>Cargo / Registro</strong><span>'+cargo+' · '+reg+'</span></div></div>';
+
+  // 2. CHECKLIST POR SETOR
+  h+='<div class="psec">'+(sn++)+'. CHECKLIST POR SETOR</div>';
+  var panels=document.querySelectorAll('.setor-panel');
+  panels.forEach(function(p){
+    var sid=parseInt(p.id.replace('panel-',''));
+    if(!itemState[sid]) return;
+    var nomeEl=document.getElementById('tnome-'+sid);
+    var snome=(nomeEl&&nomeEl.value)||'Setor #'+sid;
+
+    h+='<div class="p-setor-hdr">🏭 Setor: '+snome+'</div>';
+
+    // Contadores
+    var tc=0,tn=0,ta=0;
+    Object.keys(itemState[sid]).forEach(function(k){
+      var s=itemState[sid][k].st;
+      if(s==='C') tc++; if(s==='N') tn++; if(s==='A') ta++;
+    });
+    h+='<div style="display:flex;gap:8px;padding:4px 8px;background:#F9FAFB;border:1px solid #E5E7EB;font-size:7.5pt">'+
+      '<span style="color:#166534;font-weight:bold">✔ Conforme: '+tc+'</span>'+
+      '<span style="color:#991B1B;font-weight:bold">✖ NC: '+tn+'</span>'+
+      '<span style="color:#92400E;font-weight:bold">– N/A: '+ta+'</span>'+
+    '</div>';
+
+    CATEGORIAS.forEach(function(cat){
+      var catObs=(document.getElementById('cat_obs_'+sid+'_'+cat.key)||{}).value||'';
+      h+='<div class="pcat">'+cat.icon+' '+cat.label+'</div>';
+      h+='<table class="ptbl"><thead><tr>'+
+        '<th style="width:22%">Item</th><th>Verificação</th>'+
+        '<th style="width:9%">Status</th><th style="width:28%">Observações</th>'+
+      '</tr></thead><tbody>';
+      cat.items.forEach(function(item){
+        var ikey=cat.key+'_'+item.key;
+        var s=(itemState[sid][ikey]&&itemState[sid][ikey].st)||'—';
+        var obs_i=(itemState[sid][ikey]&&itemState[sid][ikey].obs)||'';
+        var stcls=s==='C'?'ptd-c':s==='N'?'ptd-n':s==='A'?'ptd-a':'';
+        var stlbl=s==='C'?'✔ Conf.':s==='N'?'✖ NC':s==='A'?'– N/A':'—';
+        h+='<tr><td style="font-weight:bold">'+item.txt+'</td><td style="color:#6B7280;font-size:7.5pt">'+item.sub+'</td>'+
+          '<td class="'+stcls+'">'+stlbl+'</td><td>'+obs_i+'</td></tr>';
+      });
+      h+='</tbody></table>';
+      if(catObs) h+='<div style="font-size:7.5pt;padding:3px 7px;background:#FFFBEB;border:1px solid #FDE68A;border-top:none"><em><strong>Obs. adicionais:</strong> '+catObs+'</em></div>';
+    });
+  });
+
+  // 3. NÃO CONFORMIDADES E PLANO DE AÇÃO
+  var temNC=false;
+  panels.forEach(function(p){
+    var sid=parseInt(p.id.replace('panel-',''));
+    if(!itemState[sid]) return;
+    Object.keys(itemState[sid]).forEach(function(k){ if(itemState[sid][k].st==='N') temNC=true; });
+  });
+
+  h+='<div class="psec">'+(sn++)+'. NÃO CONFORMIDADES E PLANO DE AÇÃO</div>';
+  if(!temNC){
+    h+='<div class="psec-txt" style="color:#166534;font-weight:600">✔ Nenhuma não conformidade identificada nesta visita.</div>';
+  } else {
+    // Tabela resumo
+    h+='<table class="ptbl"><thead><tr><th>Setor</th><th>Categoria</th><th>Item</th><th>Ação Corretiva</th><th>Responsável</th><th>Prazo</th></tr></thead><tbody>';
+    panels.forEach(function(p){
+      var sid=parseInt(p.id.replace('panel-',''));
+      if(!itemState[sid]||!ncState[sid]) return;
+      var nomeEl=document.getElementById('tnome-'+sid);
+      var snome=(nomeEl&&nomeEl.value)||'Setor #'+sid;
+      CATEGORIAS.forEach(function(cat){
+        cat.items.forEach(function(item){
+          var ikey=cat.key+'_'+item.key;
+          if(!itemState[sid][ikey]||itemState[sid][ikey].st!=='N') return;
+          var nc=ncState[sid][ikey]||{};
+          var obsI=(itemState[sid][ikey]&&itemState[sid][ikey].obs)||'';
+          h+='<tr class="ptd-n">'+
+            '<td>'+snome+'</td><td>'+cat.icon+' '+cat.label+'</td>'+
+            '<td style="font-weight:bold">'+item.txt+(obsI?'<br><span style="font-size:7pt;font-weight:normal;color:#6B7280">'+obsI+'</span>':'')+'</td>'+
+            '<td>'+(nc.acao||'—')+'</td><td>'+(nc.resp||'—')+'</td><td>'+(nc.prazo||'—')+'</td>'+
+          '</tr>';
+        });
+      });
+    });
+    h+='</tbody></table>';
+  }
+
+  // 4. FOTOS
+  var fts=fotos.filter(function(f){return f.d;});
+  h+='<div class="psec">'+(sn++)+'. REGISTRO FOTOGRÁFICO</div>';
+  if(fts.length){
+    h+='<div class="pfgrid">';
+    fotos.forEach(function(f,fi){
+      if(!f.d) return;
+      h+='<div class="pfi"><img src="'+f.d+'"><div class="pfic"><strong>Foto '+(fi+1)+'</strong><span>'+(f.l||'Sem legenda')+'</span></div></div>';
+    });
+    h+='</div>';
+  } else {
+    h+='<div class="psec-txt">Nenhuma foto registrada.</div>';
+  }
+
+  // 5. OBSERVAÇÕES
+  h+='<div class="psec">'+(sn++)+'. OBSERVAÇÕES GERAIS</div>';
+  h+='<div class="psec-txt">'+obs+'</div>';
+
+  // 6. ASSINATURA
+  h+='<div class="psec">'+(sn++)+'. RESPONSABILIDADE TÉCNICA</div>';
+  h+='<div class="psec-txt">Este relatório representa as condições observadas durante a visita periódica realizada na data indicada.</div>';
+  h+='<div class="passig">'+
+    '<div class="pline"><p style="margin-bottom:28px">&nbsp;</p><p><strong>'+nome+'</strong></p><p>'+cargo+'</p><p>'+reg+'</p></div>'+
+    '<div class="pline"><p style="margin-bottom:28px">&nbsp;</p><p><strong>'+acomp+'</strong></p><p style="color:#6B7280;font-size:7.5pt">Acompanhante</p></div>'+
+  '</div>';
+  h+='<div class="pfoot"><span>Unique Consultoria · unique@uniqueconsultoria.net · (79) 99678-3734</span><span>Visita Nº '+num+' · '+dt+'</span></div>';
+  return h;
+}
+
+// ---- AÇÕES ----
+function previa(){
+  var dv=v('f_data'); var dt=dv?dv.split('-').reverse().join('/'):'—'; var num=v('f_num')||'01/2026';
+  var pa=document.getElementById('parea');
+  pa.innerHTML='<table class="phdr-tbl" style="width:100%;border-collapse:collapse">'+
+    '<thead><tr><td style="padding:0">'+cabecalho(dt,num)+'</td></tr></thead>'+
+    '<tbody><tr><td style="padding:0;vertical-align:top">'+montarHTML()+'</td></tr></tbody></table>';
+  pa.style.display='block';
+  document.getElementById('preview-box').style.display='block';
+  document.getElementById('btn-area').style.display='none';
+  document.getElementById('preview-box').scrollIntoView({behavior:'smooth'});
+}
+function fecharPrevia(){
+  document.getElementById('parea').style.display='none';
+  document.getElementById('preview-box').style.display='none';
+  document.getElementById('btn-area').style.display='flex';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function gerarPDF(){
+  var dv=v('f_data'); var dt=dv?dv.split('-').reverse().join('/'):'—'; var num=v('f_num')||'01/2026';
+  var pa=document.getElementById('parea');
+  pa.innerHTML='<table class="phdr-tbl" style="width:100%;border-collapse:collapse">'+
+    '<thead><tr><td style="padding:0">'+cabecalho(dt,num)+'</td></tr></thead>'+
+    '<tbody><tr><td style="padding:0;vertical-align:top">'+montarHTML()+'</td></tr></tbody></table>';
+  pa.style.display='block';
+  setTimeout(function(){ window.print(); setTimeout(function(){ pa.style.display='none'; },1500); },300);
+}
+
+// ---- INIT ----
+setupLogos();
+buildFotos();
+addSetor(); // começa com 1 setor
+</script>
+</body>
+</html>
